@@ -1,0 +1,27 @@
+
+Requirement ID: REQ-002
+
+Feature: User Registration
+
+Description:
+The application should allow new users to create an account using their name, email address, mobile number, and password.
+
+Acceptance Criteria:
+
+1. All mandatory fields must be provided to register successfully.
+
+2. The email address must be in a valid email format.
+
+3. The mobile number must contain exactly 10 digits.
+
+4. The password must contain at least 8 characters.
+
+5. If the email address is already registered, the application should display an appropriate error message.
+
+6. After successful registration, the user should see a confirmation message.
+
+7. The application should not create an account if any mandatory field is missing.
+
+Priority: High
+
+Status: Approved

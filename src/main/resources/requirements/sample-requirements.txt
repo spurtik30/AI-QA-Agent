@@ -1,0 +1,14 @@
+
+Requirement ID: REQ-001
+
+Feature: User Login
+
+Description:
+The user should be able to log in using a registered email address and password.
+
+Acceptance Criteria:
+1. Valid credentials should allow login.
+2. Invalid password should display an error message.
+3. Empty email should display a validation message.
+4. Account should lock after five consecutive failed login attempts.
+5. A locked account should not be able to log in.
