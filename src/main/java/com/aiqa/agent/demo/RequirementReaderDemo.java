@@ -1,7 +1,11 @@
 
 //RequirementReaderDemo-->Calls the reader method-->RequirementFileReader-->Reads the file using Files.readString()
 //-->Requirement text-->Returned as a Java String
-package com.aiqa.agent;
+package com.aiqa.agent.demo;
+
+import com.aiqa.agent.Requirement;
+import com.aiqa.agent.RequirementFileReader;
+import com.aiqa.agent.RequirementValidator;
 
 import java.io.IOException;
 import java.util.List;

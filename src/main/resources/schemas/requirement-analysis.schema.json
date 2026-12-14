@@ -1,0 +1,225 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+
+  "properties": {
+
+    "requirementSummary": {
+      "type": "string",
+      "description": "Summary of the entire requirement file."
+    },
+
+    "overallStatus": {
+      "type": "string",
+      "enum": ["CLEAR", "NEEDS_CLARIFICATION"]
+    },
+
+    "acceptanceCriteria": {
+      "type": "array",
+      "description": "Original acceptance criteria extracted from the requirement.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "criterionId": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "clarityStatus": {
+            "type": "string",
+            "enum": ["CLEAR", "NEEDS_CLARIFICATION"]
+          },
+          "derivedScenarioIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assessment": {
+            "type": "string",
+            "enum": [
+              "ADEQUATELY_COVERED",
+              "MORE_SCENARIOS_REQUIRED",
+              "NEEDS_CLARIFICATION"
+            ]
+          },
+          "assessmentExplanation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "criterionId",
+          "description",
+          "clarityStatus",
+          "derivedScenarioIds",
+          "assessment",
+          "assessmentExplanation"
+        ]
+      }
+    },
+
+    "derivedScenarios": {
+      "type": "array",
+      "description": "Scenarios derived from original acceptance criteria.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "scenarioId": {
+            "type": "string"
+          },
+          "acceptanceCriterionId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "scenarioType": {
+            "type": "string",
+            "enum": [
+              "POSITIVE",
+              "NEGATIVE",
+              "BOUNDARY",
+              "EDGE"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "expectedResult": {
+            "type": "string"
+          },
+          "scenarioStatus": {
+            "type": "string",
+            "enum": ["VALID", "NEEDS_CLARIFICATION"]
+          }
+        },
+        "required": [
+          "scenarioId",
+          "acceptanceCriterionId",
+          "title",
+          "scenarioType",
+          "description",
+          "expectedResult",
+          "scenarioStatus"
+        ]
+      }
+    },
+
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "findingId": {
+            "type": "string"
+          },
+          "criterionId": {
+            "type": "string"
+          },
+          "issue": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["HIGH", "MEDIUM", "LOW"]
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "recommendation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "findingId",
+          "criterionId",
+          "issue",
+          "severity",
+          "explanation",
+          "recommendation"
+        ]
+      }
+    },
+
+    "missingInformation": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "overallAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "totalAcceptanceCriteria": {
+          "type": "integer"
+        },
+        "clearAcceptanceCriteria": {
+          "type": "integer"
+        },
+        "criteriaNeedingClarification": {
+          "type": "integer"
+        },
+        "adequatelyCoveredCriteria": {
+          "type": "integer"
+        },
+        "criteriaRequiringMoreScenarios": {
+          "type": "integer"
+        },
+        "totalDerivedScenarios": {
+          "type": "integer"
+        },
+        "validScenarios": {
+          "type": "integer"
+        },
+        "scenariosNeedingClarification": {
+          "type": "integer"
+        },
+        "qualityStatus": {
+          "type": "string",
+          "enum": [
+            "GOOD",
+            "NEEDS_IMPROVEMENT",
+            "NEEDS_CLARIFICATION"
+          ]
+        }
+      },
+      "required": [
+        "totalAcceptanceCriteria",
+        "clearAcceptanceCriteria",
+        "criteriaNeedingClarification",
+        "adequatelyCoveredCriteria",
+        "criteriaRequiringMoreScenarios",
+        "totalDerivedScenarios",
+        "validScenarios",
+        "scenariosNeedingClarification",
+        "qualityStatus"
+      ]
+    }
+  },
+
+  "required": [
+    "requirementSummary",
+    "overallStatus",
+    "acceptanceCriteria",
+    "derivedScenarios",
+    "findings",
+    "missingInformation",
+    "recommendations",
+    "overallAssessment"
+  ]
+}

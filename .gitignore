@@ -8,3 +8,6 @@ out/
 
 # macOS files
 .DS_Store
+
+# OpenAI API credentials
+API-KEY.txt
