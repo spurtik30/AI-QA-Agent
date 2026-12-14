@@ -2,9 +2,11 @@ package com.aiqa.agent.demo;
 
 import com.aiqa.agent.OpenAIClient;
 
+import java.io.IOException;
+
 public class OpenAIClientDemo {
 
-    public static void main(String[] args){
+    public static void main(String[] args) throws IOException {
 
     OpenAIClient openAIClient = new OpenAIClient();
     String response = openAIClient.generateResponse(
