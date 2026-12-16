@@ -1,6 +1,6 @@
 package com.aiqa.agent.demo;
 
-import com.aiqa.agent.RequirementAnalysisSchemaValidator;
+import com.aiqa.agent.validator.RequirementAnalysisSchemaValidator;
 
 public class RequirementAnalysisSchemaValidatorDemo {
 

@@ -1,6 +1,6 @@
 package com.aiqa.agent.demo;
 
-import com.aiqa.agent.OpenAIClient;
+import com.aiqa.agent.client.OpenAIClient;
 
 import java.io.IOException;
 

@@ -1,5 +1,6 @@
-package com.aiqa.agent;
+package com.aiqa.agent.client;
 
+import com.aiqa.agent.schema.RequirementSchemaLoader;
 import com.openai.client.okhttp.OpenAIOkHttpClient;
 import com.aiqa.agent.config.AIModelConfig;
 import com.openai.models.responses.Response;

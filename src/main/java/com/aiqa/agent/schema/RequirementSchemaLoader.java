@@ -1,4 +1,4 @@
-package com.aiqa.agent;
+package com.aiqa.agent.schema;
 
 import java.io.IOException;
 import java.io.InputStream;

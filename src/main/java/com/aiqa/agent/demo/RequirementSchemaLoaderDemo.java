@@ -1,6 +1,6 @@
 package com.aiqa.agent.demo;
 
-import com.aiqa.agent.RequirementSchemaLoader;
+import com.aiqa.agent.schema.RequirementSchemaLoader;
 
 import java.io.IOException;
 

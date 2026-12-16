@@ -1,5 +1,5 @@
 
-package com.aiqa.agent;
+package com.aiqa.agent.model;
 
 public class Requirement {
 

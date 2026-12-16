@@ -1,5 +1,6 @@
-package com.aiqa.agent;
+package com.aiqa.agent.validator;
 
+import com.aiqa.agent.schema.RequirementSchemaLoader;
 import com.networknt.schema.Error;
 import com.networknt.schema.InputFormat;
 import com.networknt.schema.Schema;

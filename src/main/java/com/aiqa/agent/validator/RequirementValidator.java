@@ -1,5 +1,7 @@
 
-package com.aiqa.agent;
+package com.aiqa.agent.validator;
+
+import com.aiqa.agent.model.Requirement;
 
 public class RequirementValidator {
 

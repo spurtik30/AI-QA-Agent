@@ -1,4 +1,6 @@
-package com.aiqa.agent;
+package com.aiqa.agent.reader;
+
+import com.aiqa.agent.model.Requirement;
 
 import java.nio.file.Files;
 import java.nio.file.Path;

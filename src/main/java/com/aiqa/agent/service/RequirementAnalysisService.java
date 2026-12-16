@@ -1,7 +1,7 @@
 package com.aiqa.agent.service;
 
-import com.aiqa.agent.OpenAIClient;
-import com.aiqa.agent.Requirement;
+import com.aiqa.agent.client.OpenAIClient;
+import com.aiqa.agent.model.Requirement;
 
 import java.io.IOException;
 

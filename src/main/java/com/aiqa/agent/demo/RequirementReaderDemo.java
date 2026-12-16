@@ -3,13 +3,17 @@
 //-->Requirement text-->Returned as a Java String
 package com.aiqa.agent.demo;
 
-import com.aiqa.agent.*;
+import com.aiqa.agent.client.OpenAIClient;
+import com.aiqa.agent.model.Requirement;
+import com.aiqa.agent.reader.RequirementFileReader;
 import com.aiqa.agent.service.RequirementAnalysisService;
 
 import java.io.IOException;
 import java.util.List;
 
 import com.aiqa.agent.model.RequirementAnalysis;
+import com.aiqa.agent.validator.RequirementAnalysisSchemaValidator;
+import com.aiqa.agent.validator.RequirementValidator;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class RequirementReaderDemo {
