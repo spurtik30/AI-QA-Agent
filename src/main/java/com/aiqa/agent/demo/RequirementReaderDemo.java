@@ -16,7 +16,7 @@ public class RequirementReaderDemo {
     public static void main(String[] args) {
         RequirementFileReader reader = new RequirementFileReader();
         OpenAIClient openAIClient = new OpenAIClient();
-            // Pass the client to the analysis service
+        // Pass the client to the analysis service
         RequirementAnalysisService analysisService =
                 new RequirementAnalysisService(openAIClient);
         try {
@@ -25,6 +25,7 @@ public class RequirementReaderDemo {
                     reader.readAllRequirementFiles();
             // Create the validator object
             RequirementValidator validator = new RequirementValidator();
+            ObjectMapper objectMapper = new ObjectMapper();
             for (Requirement requirement : requirements) {
                 // Analyze the requirement using AI
                 if (requirement.getFileName().equals("test.txt")) {
@@ -32,64 +33,41 @@ public class RequirementReaderDemo {
                     System.out.println("\nValidating: " + requirement.getFileName());
                     // Validate the selected requirement
                     boolean isValid = validator.validateRequirement(requirement);
-                    // Second condition: Continue only if validation passes
                     if (isValid) {
-                       /* String aiResponse = analysisService.analyzeRequirement(requirement);
-                        // Display the AI response
-                        System.out.println("\nAI Requirement Analysis:");
-                        System.out.println(aiResponse);*/
-
-                        // Previous code — displayed AI response without schema validation
-/*
-String aiResponse = analysisService.analyzeRequirement(requirement);
-
-System.out.println("\nAI Requirement Analysis:");
-System.out.println(aiResponse);
-*/
-
                         // Get the AI-generated JSON response
                         String aiResponse = analysisService.analyzeRequirement(requirement);
-
                         // Create the schema validator
                         RequirementAnalysisSchemaValidator responseValidator =
                                 new RequirementAnalysisSchemaValidator();
-
                         // Validate the AI response against our JSON Schema
                         var validationErrors = responseValidator.validate(aiResponse);
-
                         // Display the result based on validation
                         if (validationErrors.isEmpty()) {
                             System.out.println("\nAI Response Schema Validation Passed!");
 
                             // Convert validated JSON into a Java object
-                            ObjectMapper objectMapper = new ObjectMapper();
                             RequirementAnalysis analysis =
                                     objectMapper.readValue(aiResponse, RequirementAnalysis.class);
-                            System.out.println("\nAI Requirement Analysis:");
-                            System.out.println(aiResponse);
 
-                            // Display selected analysis details
-                            System.out.println("\nRequirement Summary:");
-                            System.out.println(analysis.getRequirementSummary());
+                            // Delegate all display operations to another class
+                            RequirementAnalysisDisplay.displayAnalysis(analysis);
 
-                            System.out.println("\nOverall Status:");
-                            System.out.println(analysis.getOverallStatus());
-
-                            System.out.println("\nTotal Acceptance Criteria:");
-                            System.out.println(analysis.getAcceptanceCriteria().size());
-
-                            System.out.println("\nTotal Derived Scenarios:");
-                            System.out.println(analysis.getDerivedScenarios().size());
                         } else {
                             System.out.println("\nAI Response Schema Validation Failed!");
                             System.out.println(validationErrors);
                         }
+
+                    } else {
+                        System.out.println("Requirement validation failed. Skipping AI analysis.");
                     }
-                }else{
+
+                } else {
                     System.out.println("Skipping file because it is not selected for AI analysis: "
                             + requirement.getFileName());
                 }
+
             }
+
         } catch (IOException e) {
             System.out.println("Error reading requirements: " + e.getMessage());
         }
